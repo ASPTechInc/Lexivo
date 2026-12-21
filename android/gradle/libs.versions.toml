@@ -1,6 +1,6 @@
 [versions]
 agp = "9.5.0"
-ktlint = "14.2.0"
+ktlint = "15.0.1"
 compileSdk = "37"
 targetSdk = "37"
 minSdk = "23"
