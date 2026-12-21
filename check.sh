@@ -4,7 +4,7 @@ set -eux
 
 cargo check --quiet --workspace --all-targets
 cargo check --quiet --workspace --all-features --lib --target wasm32-unknown-unknown
-cargo check --quiet --workspace --all-features --lib --target aarch64-linux-android
+cargo ndk -t arm64-v8a check --quiet --workspace --all-features --lib
 cargo fmt --all -- --check
 cargo clippy --quiet --workspace --all-targets --all-features --  -D warnings -W clippy::all
 cargo test --quiet --workspace --all-targets --all-features

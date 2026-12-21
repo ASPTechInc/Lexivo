@@ -294,7 +294,7 @@ This covers Rust check, wasm check, Android target check, fmt check, clippy, tes
 
 #### Android target:
 
-`cargo check --workspace --all-features --lib --target aarch64-linux-android`
+`cargo ndk -t arm64-v8a check --workspace --all-features --lib`
 
 ### Rust tests
 
