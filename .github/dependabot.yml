@@ -80,3 +80,6 @@ updates:
         versions: [">=0.37"]
       - dependency-name: "eframe"
         versions: [">=0.37"]
+      # egui-phosphor 0.15 requires egui 0.38. Lift together with the egui/eframe ignores above.
+      - dependency-name: "egui-phosphor"
+        versions: [">=0.15"]
