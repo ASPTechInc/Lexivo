@@ -15,7 +15,7 @@ pub mod utils;
 pub use app::LexivoApp;
 
 /// The main entry point for the Android version of the Lexivo application.
-/// This function is called by the `android_activity` crate to initialise the app on Android.
+/// This function is called by the `android_activity` crate to initialise the application on Android.
 #[cfg(target_os = "android")]
 #[allow(unsafe_code)]
 #[unsafe(no_mangle)]
@@ -29,7 +29,7 @@ fn android_main(app: android_activity::AndroidApp) {
     platform_feedback::init_platform_bridges();
 
     let mut options = eframe::NativeOptions::default();
-    // Provide the Android app handle to eframe.
+    // Provide the Android application handle to eframe.
     options.android_app = Some(app);
 
     // Run the application natively using eframe.

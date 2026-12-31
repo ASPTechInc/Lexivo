@@ -173,7 +173,7 @@ impl Default for LexivoApp {
             // Provide a hardcoded fallback puzzle if assets are missing or corrupted.
             app.puzzles = vec![Puzzle {
                 source: "LEXIVO".to_owned(),
-                hint: "The name of this app".to_owned(),
+                hint: "The name of this application".to_owned(),
                 answer: "LEXIVO".to_owned(),
             }];
         }
@@ -685,7 +685,7 @@ impl LexivoApp {
         let theme = crate::theme::theme_for_ctx(ctx);
         let metrics = theme.metrics;
 
-        egui::Window::new("Enjoying the app?")
+        egui::Window::new("Enjoying the application?")
             .open(&mut open)
             .anchor(egui::Align2::CENTER_CENTER, egui::vec2(0.0, 0.0))
             .collapsible(false)
@@ -762,9 +762,12 @@ impl LexivoApp {
                     ),
                 );
 
-                ui.label(format!("App name: {}", crate::config::AppConfig::APP_NAME));
                 ui.label(format!(
-                    "App version: {}",
+                    "Application name: {}",
+                    crate::config::AppConfig::APP_NAME
+                ));
+                ui.label(format!(
+                    "Application version: {}",
                     crate::config::AppConfig::APP_VERSION
                 ));
                 ui.label(format!("Architecture: {}", std::env::consts::ARCH));
@@ -883,7 +886,7 @@ impl LexivoApp {
                             });
                         }
                         crate::types::UpdateStatus::UpToDate => {
-                            ui.label("App is up to date!");
+                            ui.label("Application is up to date!");
                             ui.add_space(4.0);
                             if ui.button("Check again").clicked() {
                                 self.check_for_updates();

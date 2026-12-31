@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     AndroidManifest for Lexivo.
-    This app uses NativeActivity to bridge the Android system with the Rust-based game engine.
+    This application uses NativeActivity to bridge the Android system with the Rust-based game engine.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.VIBRATE" />

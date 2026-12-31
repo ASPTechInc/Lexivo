@@ -392,7 +392,7 @@
     {
         "mode": "difficult",
         "source": "BOOT",
-        "hint": "To strike or hit into something, or a raised swelling",
+        "hint": "To strike or hit into something or a raised swelling",
         "answer": "BUMP"
     },
     {
@@ -848,13 +848,13 @@
     {
         "mode": "difficult",
         "source": "DISK",
-        "hint": "To create a picture using a pencil, pen, or other tool",
+        "hint": "To create a picture using a pencil, pen or other tool",
         "answer": "DRAW"
     },
     {
         "mode": "difficult",
         "source": "DUCK",
-        "hint": "A sleeping or resting period, or a short reduction in size",
+        "hint": "A sleeping or resting period or a short reduction in size",
         "answer": "DROP"
     },
     {

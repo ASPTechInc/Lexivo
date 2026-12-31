@@ -4,14 +4,14 @@ use crate::utils::daily_seed_for_day;
 
 #[test]
 fn score_round_trips_through_json() {
-    // Verifies that the app score is correctly preserved during JSON serialization and deserialization.
+    // Verifies that the application score is correctly preserved during JSON serialization and deserialization.
     let app = LexivoApp {
         score: 42,
         ..LexivoApp::default()
     };
 
-    let json = serde_json::to_string(&app).expect("serialize app");
-    let restored: LexivoApp = serde_json::from_str(&json).expect("deserialize app");
+    let json = serde_json::to_string(&app).expect("serialize application");
+    let restored: LexivoApp = serde_json::from_str(&json).expect("deserialize application");
 
     assert_eq!(restored.score, 42);
 }
@@ -156,7 +156,7 @@ fn quick_play_resets_round_state() {
 
 #[test]
 fn daily_challenge_keeps_mode_state_and_count() {
-    // Verifies that starting a Daily Challenge correctly sets the app mode and question count.
+    // Verifies that starting a Daily Challenge correctly sets the application mode and question count.
     let mut app = LexivoApp::default();
     app.set_question_count(30);
     app.set_mode(GameMode::DailyChallenge);
@@ -348,8 +348,8 @@ fn theme_mode_round_trips_through_json() {
         ..LexivoApp::default()
     };
 
-    let json = serde_json::to_string(&app).expect("serialize app");
-    let restored: LexivoApp = serde_json::from_str(&json).expect("deserialize app");
+    let json = serde_json::to_string(&app).expect("serialize application");
+    let restored: LexivoApp = serde_json::from_str(&json).expect("deserialize application");
 
     assert_eq!(restored.theme_mode, ThemeMode::Dark);
 }

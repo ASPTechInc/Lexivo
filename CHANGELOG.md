@@ -22,7 +22,7 @@ Full stable release of Lexivo, a cross-platform word puzzle game built with Rust
 - **FOSS readiness**: Fully open-source under the MIT licence with clear contributing guidelines.
 - **Dynamic theming**: Full support for Light, Dark and System theme switching with a custom-built palette system for optimal readability.
 - **Enhanced accessibility**: New text size settings (Small, Normal, Large) to improve the gameplay experience across different screen densities.
-- **In-app update system**: Added automated update checks and a seamless installation flow for Android devices.
+- **In-application update system**: Added automated update checks and a seamless installation flow for Android devices.
 - **Platform-native feedback**: Integrated haptic and audio feedback for answer validation on Android via a new JNI bridge.
 - **ChromeOS verification**: Officially verified support for x86_64 architecture, providing a native experience on ChromeOS devices.
 - **Session management**: Improved game state persistence and added confirmation modals for back-navigation to prevent accidental progress loss.

@@ -3,14 +3,14 @@
 Last updated: 09-09-2026
 
 Lexivo is a free and open source software (FOSS) cross-platform word puzzle application.
-This privacy policy explains what data the app handles and how.
+This privacy policy explains what data the application handles and how.
 
 ## Summary
 
 - Lexivo does not require account sign-in.
 - Lexivo does not run any analytics or advertising trackers.
 - Lexivo stores your game data locally on your device.
-- The app operates entirely offline for core gameplay.
+- The application operates entirely offline for core gameplay.
 - A network connection is used only when you manually check for application updates or choose to access external links.
 
 ## Data we process
@@ -30,10 +30,10 @@ Lexivo does not transmit your game data to any external servers. All progress an
 
 ## Network connectivity and update checks
 
-Lexivo includes a feature to check for application updates. The app makes a request to the **GitHub API** (`api.github.com`) to compare your current version with the latest release when you initiate an update check. During this process:
+Lexivo includes a feature to check for application updates. The application makes a request to the **GitHub API** (`api.github.com`) to compare your current version with the latest release when you initiate an update check. During this process:
 
 - No personal data or device identifiers are transmitted by Lexivo.
-- Standard network metadata (such as your IP address) is processed by GitHub according to their own privacy policies.
+- Standard network metadata (such as your IP address) is processed by GitHub according to their privacy policies.
 
 Additionally, Lexivo includes links to its source code, support pages and documentation (e.g. GitHub, Buy Me a Coffee). These links are opened in your device's default web browser.
 
@@ -55,7 +55,7 @@ You can inspect the source code to verify data handling behaviour because Lexivo
 
 ## Changes to this policy
 
-This policy may be updated over time to reflect app changes. The latest version is always kept in the official repository.
+This policy may be updated over time to reflect application changes. The latest version is always kept in the official repository.
 
 ## Contact
 

@@ -329,7 +329,7 @@ Outputs:
 
 This is where Rust starts becoming more interesting.
 
-A struct lets you create your own data type.
+A struct lets you create your data type.
 
 ```rust
 struct User {

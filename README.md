@@ -36,7 +36,7 @@
 
 Lexivo is a free open source (FOSS) cross-platform word puzzle game built with Rust and [egui/eframe](https://github.com/emilk/egui/). It challenges players to solve linguistic puzzles by transforming words through single-letter, double-letter or triple-letter changes and anagrams.
 
-[View app demo](https://drive.google.com/uc?export=view&id=1HQEoo5DwsR4VRLBrPJEGIopE5sz88mSM)
+[View application demo](https://drive.google.com/uc?export=view&id=1HQEoo5DwsR4VRLBrPJEGIopE5sz88mSM)
 
 ---
 
@@ -71,7 +71,7 @@ Lexivo is a free open source (FOSS) cross-platform word puzzle game built with R
 | :---: | :---: | :---: | :---: |
 | <img src="assets/screenshots/dark-theme/settings-screen2-dark.png" /> | <img src="assets/screenshots/dark-theme/settings-screen3-dark.png" /> | <img src="assets/screenshots/dark-theme/how-to-play-guide-dialogue-dark.png" /> | <img src="assets/screenshots/dark-theme/how-to-answer-guide-dialogue-dark.png" /> |
 
-| **Changelog** | **App updater** | **Build info** | **Support** |
+| **Changelog** | **Application updater** | **Build info** | **Support** |
 | :---: | :---: | :---: | :---: |
 | <img src="assets/screenshots/dark-theme/changelog-dialogue-dark.png" /> | <img src="assets/screenshots/dark-theme/app-updater-dialogue-dark.png" /> | <img src="assets/screenshots/dark-theme/app-build-info-dialogue-dark.png" /> | <img src="assets/screenshots/dark-theme/app-support-dialogue-dark.png" /> |
 
@@ -89,7 +89,7 @@ Lexivo is a free open source (FOSS) cross-platform word puzzle game built with R
 | :---: | :---: | :---: | :---: |
 | <img src="assets/screenshots/light-theme/settings-screen2-light.png" /> | <img src="assets/screenshots/light-theme/settings-screen3-light.png" /> | <img src="assets/screenshots/light-theme/how-to-play-guide-dialogue-light.png" /> | <img src="assets/screenshots/light-theme/how-to-answer-guide-dialogue-light.png" /> |
 
-| **Changelog** | **App updater** | **Build info** | **Support** |
+| **Changelog** | **Application updater** | **Build info** | **Support** |
 | :---: | :---: | :---: | :---: |
 | <img src="assets/screenshots/light-theme/changelog-dialogue-light.png" /> | <img src="assets/screenshots/light-theme/app-updater-dialogue-light.png" /> | <img src="assets/screenshots/light-theme/app-build-info-dialogue-light.png" /> | <img src="assets/screenshots/light-theme/app-support-dialogue-light.png" /> |
 
@@ -230,7 +230,7 @@ Serve locally to test in a browser:
 trunk serve
 ```
 
-Open `http://127.0.0.1:8080` in your browser. The app is configured as a PWA and can be installed for offline play.
+Open `http://127.0.0.1:8080` in your browser. The application is configured as a PWA and can be installed for offline play.
 
 ---
 
@@ -347,7 +347,7 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-**Releasing the app via the terminal**
+**Releasing the application via the terminal**
 
 ```bash
 cd android && ./gradlew :app:assembleRelease
@@ -372,7 +372,7 @@ Lexivo follows a clean separation between UI and state:
 ## F-Droid metadata
 
 This project includes [Fastlane](https://docs.fastlane.tools/getting-started/android/metadata/)
-compatible metadata. This ensures that the app's listing, descriptions and changelogs are
+compatible metadata. This ensures that the application's listing, descriptions and changelogs are
 maintained directly within source control for FOSS repository compatibility.
 
 Location: `fastlane/metadata/android/en-GB/`
