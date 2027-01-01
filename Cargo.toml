@@ -19,6 +19,10 @@ path = "src/main.rs"
 all-features = true
 targets = ["x86_64-unknown-linux-gnu", "wasm32-unknown-unknown"]
 
+[features]
+# Shows every screen in turn instead of the game, for scripts/take_screenshots.sh
+screenshots = []
+
 [dependencies]
 anyhow = "1.0.95"
 egui = "0.36.2"

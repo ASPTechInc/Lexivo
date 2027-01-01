@@ -168,6 +168,10 @@ if (!safeNdkPath) {
     }
 }
 
+// Extra Cargo features for debug builds, such as -PcargoFeatures=screenshots for scripts/take_screenshots.sh.
+// Release builds never have them.
+def cargoFeatures = providers.gradleProperty("cargoFeatures").orElse("")
+
 // Register tasks to build Rust code for each supported Android ABI and build variant.
 // These tasks use cargo-ndk to compile the shared library (.so) into the appropriate jniLibs folder.
 targetNav.each { rustTarget, androidAbi ->
@@ -177,6 +181,7 @@ targetNav.each { rustTarget, androidAbi ->
         // Define inputs to enable incremental builds and configuration caching
         inputs.dir(layout.projectDirectory.dir("../../src"))
         inputs.file(layout.projectDirectory.file("../../Cargo.toml"))
+        inputs.property("cargoFeatures", cargoFeatures)
         outputs.dir(layout.projectDirectory.dir("src/main/jniLibs/${androidAbi}"))
 
         // Set executable and arguments
@@ -184,7 +189,7 @@ targetNav.each { rustTarget, androidAbi ->
         args 'ndk',
                 '-t', rustTarget,
                 '-o', layout.projectDirectory.dir("src/main/jniLibs").asFile.absolutePath,
-                'build'
+                'build', '--features', cargoFeatures.get()
 
         // Set environment lazily to avoid configuration-time property access
         doFirst {

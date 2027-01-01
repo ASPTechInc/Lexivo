@@ -32,6 +32,9 @@ impl eframe::App for LexivoApp {
         let current_theme = (self.theme_mode, ui.ctx().theme());
         if self.last_applied_theme != Some(current_theme) {
             crate::theme::apply_to_ctx(ui.ctx());
+            crate::platform_feedback::set_status_bar_for_theme(
+                ui.ctx().theme() == egui::Theme::Light,
+            );
             self.last_applied_theme = Some(current_theme);
         }
 

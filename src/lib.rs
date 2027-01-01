@@ -9,6 +9,8 @@ pub mod changelog;
 pub mod config;
 pub mod platform_feedback;
 pub mod screens;
+#[cfg(feature = "screenshots")]
+pub mod screenshots;
 pub mod theme;
 pub mod types;
 pub mod utils;
@@ -28,6 +30,8 @@ fn android_main(app: android_activity::AndroidApp) {
     // Initialize Android bridges (SoundPool, Vibrator, etc.)
     platform_feedback::init_platform_bridges();
 
+    platform_feedback::set_android_app(app.clone());
+
     let mut options = eframe::NativeOptions::default();
     // Provide the Android application handle to eframe.
     options.android_app = Some(app);
@@ -36,6 +40,11 @@ fn android_main(app: android_activity::AndroidApp) {
     let _ = eframe::run_native(
         config::AppConfig::APP_NAME,
         options,
-        Box::new(|cc| Ok(Box::new(app::LexivoApp::new(cc)))),
+        Box::new(|cc| {
+            #[cfg(feature = "screenshots")]
+            return Ok(Box::new(screenshots::ScreenshotApp::new(cc)));
+            #[cfg(not(feature = "screenshots"))]
+            Ok(Box::new(app::LexivoApp::new(cc)))
+        }),
     );
 }

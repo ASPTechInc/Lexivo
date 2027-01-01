@@ -222,3 +222,82 @@ pub fn trigger_update_install(url: &str) {
             e
         });
 }
+
+/// The running activity, which the status bar belongs to.
+#[cfg(target_os = "android")]
+static ANDROID_APP: std::sync::Mutex<Option<android_activity::AndroidApp>> =
+    std::sync::Mutex::new(None);
+
+/// Remembers the activity. Android can start a new one while Lexivo is running.
+#[cfg(target_os = "android")]
+pub fn set_android_app(app: android_activity::AndroidApp) {
+    if let Ok(mut current) = ANDROID_APP.lock() {
+        *current = Some(app);
+    }
+}
+
+#[cfg(not(target_os = "android"))]
+pub fn set_status_bar_for_theme(_is_light: bool) {}
+
+/// Makes the clock and the battery dark on the light theme and light on the dark one.
+#[cfg(target_os = "android")]
+#[allow(unsafe_code)]
+pub fn set_status_bar_for_theme(is_light: bool) {
+    use jni::objects::{JClass, JObject, JValue};
+    use jni::sys::jobject;
+    use jni::{JavaVM, jni_sig, jni_str};
+
+    let Some(app) = ANDROID_APP.lock().ok().and_then(|app| app.clone()) else {
+        return;
+    };
+    let vm_ptr = app.vm_as_ptr();
+    let activity_ptr = app.activity_as_ptr();
+    if vm_ptr.is_null() || activity_ptr.is_null() {
+        return;
+    }
+
+    // SAFETY: `app` keeps both pointers valid for the whole function.
+    let java_vm = unsafe { JavaVM::from_raw(vm_ptr.cast()) };
+
+    let _ = java_vm
+        .attach_current_thread(|env| -> jni::errors::Result<()> {
+            // SAFETY: The pointer is a global reference to the activity.
+            let activity = unsafe { JObject::from_raw(env, activity_ptr as jobject) };
+            let activity_local = env.new_local_ref(&activity)?;
+
+            let class_loader = env
+                .call_method(
+                    &activity_local,
+                    jni_str!("getClassLoader"),
+                    jni_sig!("()Ljava/lang/ClassLoader;"),
+                    &[],
+                )?
+                .l()?;
+
+            let class_name = env.new_string("com.asptechinc.lexivo.StatusBarBridge")?;
+            let class_obj = env
+                .call_method(
+                    &class_loader,
+                    jni_str!("loadClass"),
+                    jni_sig!("(Ljava/lang/String;)Ljava/lang/Class;"),
+                    &[JValue::from(&class_name)],
+                )?
+                .l()?;
+
+            // SAFETY: We just loaded this class via loadClass.
+            let class_ref = unsafe { JClass::from_raw(env, class_obj.as_raw()) };
+
+            env.call_static_method(
+                &class_ref,
+                jni_str!("setLightTheme"),
+                jni_sig!("(Landroid/app/Activity;Z)V"),
+                &[JValue::from(&activity_local), JValue::Bool(is_light)],
+            )?;
+
+            Ok(())
+        })
+        .map_err(|e| {
+            log::error!("Status bar bridge JNI execution failed: {:?}", e);
+            e
+        });
+}

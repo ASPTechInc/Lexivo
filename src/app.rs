@@ -856,8 +856,9 @@ impl LexivoApp {
             .anchor(egui::Align2::CENTER_CENTER, egui::vec2(0.0, 0.0))
             .collapsible(false)
             .resizable(false)
-            .default_width(metrics.settings_group_min_width)
             .show(ctx, |ui| {
+                // The title is cut off if the window is as narrow as its content
+                ui.set_min_width(300.0_f32.min(ctx.content_rect().width() - 48.0));
                 ui.style_mut().text_styles.insert(
                     egui::TextStyle::Body,
                     egui::FontId::new(

@@ -97,7 +97,19 @@ Lexivo is a free open source (FOSS) cross-platform word puzzle game built with R
 | :---: |
 | <img src="assets/screenshots/light-theme/reset-progress-dialogue-light.png" width="300" /> |
 
+### Retake the screenshots
 
+After changing the interface, run this to replace the screenshots:
+
+```bash
+./scripts/take_screenshots.sh
+```
+
+It builds Lexivo with the `screenshots` feature, which opens every screen in turn on an Android emulator and
+removes it afterwards. Normal builds do not have this feature.
+
+Besides the tools for an Android build, it needs Python 3 and Pillow (`python3 -m pip install Pillow`). If a screen is added or renamed, update the list in
+[`src/screenshots.rs`](src/screenshots.rs).
 
 ---
 
